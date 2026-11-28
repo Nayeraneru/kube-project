@@ -14,4 +14,7 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: nayera10/todo-app:1.2
+          image: nayera10/todo-app:1.5
+          env:
+            - name: PORT
+              value: "3000"
