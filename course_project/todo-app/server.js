@@ -64,6 +64,8 @@ const serveImage = async (res) => {
   res.end(data)
 }
 
+const todos = ['Learn JavaScript', 'Learn Kubernetes', 'Build the course project']
+
 const html = `<!DOCTYPE html>
 <html>
   <head>
@@ -73,6 +75,15 @@ const html = `<!DOCTYPE html>
   <body>
     <h1>Todo App</h1>
     <img src="/image" alt="Random picture" style="max-width: 100%; width: 600px" />
+
+    <div style="margin-top: 1rem">
+      <input id="todo-input" type="text" maxlength="140" placeholder="What needs to be done?" size="40" />
+      <button id="send-button" type="button">Send</button>
+    </div>
+
+    <ul>
+      ${todos.map((todo) => `<li>${todo}</li>`).join('\n      ')}
+    </ul>
   </body>
 </html>`
 
