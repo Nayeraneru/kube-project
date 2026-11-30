@@ -64,8 +64,6 @@ const serveImage = async (res) => {
   res.end(data)
 }
 
-const todos = ['Learn JavaScript', 'Learn Kubernetes', 'Build the course project']
-
 const html = `<!DOCTYPE html>
 <html>
   <head>
@@ -81,9 +79,55 @@ const html = `<!DOCTYPE html>
       <button id="send-button" type="button">Send</button>
     </div>
 
-    <ul>
-      ${todos.map((todo) => `<li>${todo}</li>`).join('\n      ')}
-    </ul>
+    <ul id="todo-list"></ul>
+
+    <script>
+      const input = document.getElementById('todo-input')
+      const button = document.getElementById('send-button')
+      const list = document.getElementById('todo-list')
+
+      const render = (todos) => {
+        list.replaceChildren(
+          ...todos.map((todo) => {
+            const li = document.createElement('li')
+            li.textContent = todo
+            return li
+          })
+        )
+      }
+
+      const loadTodos = async () => {
+        try {
+          const res = await fetch('/todos')
+          render(await res.json())
+        } catch (err) {
+          console.error('Could not load todos', err)
+        }
+      }
+
+      const sendTodo = async () => {
+        const content = input.value.trim()
+        if (!content) return
+
+        const res = await fetch('/todos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content }),
+        })
+
+        if (res.ok) {
+          input.value = ''
+          await loadTodos()
+        }
+      }
+
+      button.addEventListener('click', sendTodo)
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendTodo()
+      })
+
+      loadTodos()
+    </script>
   </body>
 </html>`
 
